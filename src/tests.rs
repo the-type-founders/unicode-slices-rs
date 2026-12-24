@@ -13,7 +13,7 @@ fn iter() {
             (
                 language.code,
                 language.name,
-                language.script,
+                language.scripts,
                 language.total,
                 slices.len(),
             )
@@ -22,11 +22,11 @@ fn iter() {
     assert_eq!(
         values,
         [
-            ("ja", "Japanese", "Jpan", 16591, 120),
-            ("ko", "Korean", "Kore", 17493, 120),
-            ("zh", "Simplified Chinese", "Hans", 17671, 120),
-            ("zh-Hant", "Traditional Chinese", "Hant", 17704, 120),
-            ("zh-Hant-HK", "Hong Kong Chinese", "Hant", 21064, 120),
+            ("ja", "Japanese", &["Hani", "Hira", "Kana"][..], 16591, 120),
+            ("ko", "Korean", &["Hang", "Hani"], 17493, 120),
+            ("zh", "Simplified Chinese", &["Hani"], 17671, 120),
+            ("zh-Hant", "Traditional Chinese", &["Hani"], 17704, 120),
+            ("zh-Hant-HK", "Hong Kong Chinese", &["Hani"], 21064, 120),
         ],
     );
 }

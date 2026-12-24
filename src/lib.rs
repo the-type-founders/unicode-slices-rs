@@ -18,7 +18,7 @@ pub struct Context {}
 struct Record {
     code: &'static str,
     name: &'static str,
-    script: &'static str,
+    scripts: &'static [&'static str],
     // The total number of codepoints in the slices.
     total: usize,
     slices: &'static [&'static [[u32; 2]]],
@@ -31,8 +31,10 @@ pub struct Language {
     pub code: &'static str,
     /// The proper name in English.
     pub name: &'static str,
-    /// The ISO 15924 code of the script.
-    pub script: &'static str,
+    /// The ISO 15924 codes of the scripts that the language is written in, each being one that
+    /// codepoints belong to, as in `Hani`, `Hira`, and `Kana` for Japanese rather than `Jpan`.
+    /// The codes are sorted.
+    pub scripts: &'static [&'static str],
     /// The total number of codepoints in the language.
     pub total: usize,
 }
@@ -50,7 +52,7 @@ impl Context {
             let language = Language {
                 code: record.code,
                 name: record.name,
-                script: record.script,
+                scripts: record.scripts,
                 total: record.total,
             };
             (language, record.slices)

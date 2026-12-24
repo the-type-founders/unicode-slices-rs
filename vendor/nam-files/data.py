@@ -11,13 +11,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # The languages by the names of their files. The codes are as in the Unicode
 # Common Locale Data Repository, where the script is implied when it is the most
-# likely one.
+# likely one. The scripts are those that the Unicode Character Database assigns
+# codepoints to, and hence the ones that a language is written in are given
+# individually: Japanese in Han, Hiragana, and Katakana rather than in Jpan.
 LANGUAGES = {
-    "hongkong-chinese": ("zh-Hant-HK", "Hong Kong Chinese", "Hant"),
-    "japanese": ("ja", "Japanese", "Jpan"),
-    "korean": ("ko", "Korean", "Kore"),
-    "simplified-chinese": ("zh", "Simplified Chinese", "Hans"),
-    "traditional-chinese": ("zh-Hant", "Traditional Chinese", "Hant"),
+    "hongkong-chinese": ("zh-Hant-HK", "Hong Kong Chinese", ["Hani"]),
+    "japanese": ("ja", "Japanese", ["Hani", "Hira", "Kana"]),
+    "korean": ("ko", "Korean", ["Hang", "Hani"]),
+    "simplified-chinese": ("zh", "Simplified Chinese", ["Hani"]),
+    "traditional-chinese": ("zh-Hant", "Traditional Chinese", ["Hani"]),
 }
 
 SUMMARY = re.compile(r"# (\d+) codepoints in (\d+) subsets\.")
@@ -87,12 +89,12 @@ def write(language):
 
 
 languages = []
-for name, (code, title, script) in LANGUAGES.items():
+for name, (code, title, scripts) in LANGUAGES.items():
     languages.append(
         {
             "code": code,
             "name": title,
-            "script": script,
+            "scripts": scripts,
             "slices": list(map(merge, parse(read(name)))),
         }
     )

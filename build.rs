@@ -11,7 +11,7 @@ struct Data {
 struct Language {
     code: String,
     name: String,
-    script: String,
+    scripts: Vec<String>,
     slices: Vec<Vec<[u32; 2]>>,
 }
 
@@ -41,9 +41,9 @@ fn main() {
                 .collect::<Vec<_>>()
                 .join(",");
             format!(
-                "Record {{ code: {:?}, name: {:?}, script: {:?}, total: {total}, \
+                "Record {{ code: {:?}, name: {:?}, scripts: &{:?}, total: {total}, \
                  slices: &[{slices}] }}",
-                language.code, language.name, language.script,
+                language.code, language.name, language.scripts,
             )
         })
         .collect::<Vec<_>>()
